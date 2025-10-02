@@ -8,7 +8,7 @@ const ChatBot = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://127.0.0.1:8000/api/chatbot/', { question });
+      const res = await axios.post('https://portfolio-backend-874u.onrender.com/api/chatbot/', { question });
       setAnswer(res.data.answer);
     } catch (err) {
       setAnswer('Error during getting answer.');
