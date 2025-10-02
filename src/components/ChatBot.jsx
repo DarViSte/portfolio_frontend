@@ -5,10 +5,16 @@ const ChatBot = () => {
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
 
+  const env_dev = 'http://127.0.0.1:8000/api/chatbot/';
+  const env_prod = 'https://portfolio-backend-874u.onrender.com/api/chatbot/';
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('https://portfolio-backend-874u.onrender.com/api/chatbot/', { question });
+      const res = await axios.post(env_prod, 
+                                    { question },
+                                    {headers: {'Content-Type': 'application/json'}}
+                                  );
       setAnswer(res.data.answer);
     } catch (err) {
       setAnswer('Error during getting answer.');
